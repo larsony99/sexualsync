@@ -89,6 +89,7 @@ const PUSH_PREF_LABELS: { id: string; title: string; sub: string }[] = [
   { id: "blind-reveal", title: "Blind Reveal ready", sub: "When both answers are ready." },
   { id: "game-ready", title: "Quiz & Green Lights", sub: "When a reveal is ready, or it's your turn." },
   { id: "mood-match", title: "Horny matches", sub: "When you've both said you're horny, or open to it." },
+  { id: "cute-push", title: "Cute lock-screen notes", sub: "Custom sweet push notifications shown right on the lock screen." },
 ];
 
 // Notification presets. Each one is a complete map over every PUSH_PREF_LABELS
@@ -114,7 +115,7 @@ const PUSH_PRESETS: { id: PushPresetId; title: string; sub: string; tags: string
     id: "needs-me",
     title: "Only what needs me",
     sub: "Sexts, Asks, your turn in a game, and mood matches. No countdowns or nudges.",
-    tags: ["chat-message", "request-sent", "request-reviewed", "request-reminder", "pile-started", "game-ready", "mood-match"],
+    tags: ["chat-message", "request-sent", "request-reviewed", "request-reminder", "pile-started", "game-ready", "mood-match", "cute-push"],
   },
   {
     id: "quiet",

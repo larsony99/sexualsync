@@ -379,5 +379,7 @@
   "Shared room setting. Applies when sign-in on launch is enabled. Room encryption and the 30-day session limit still apply.": "Общая настройка комнаты. Действует, когда включён повторный вход при запуске. Шифрование комнаты и срок сессии 30 дней сохраняются.",
   "Saved — the app will re-check sign-in on every launch.": "Сохранено — срок сохранения входа отключён.",
   "Saved.": "Сохранено.",
-  "Couldn't save that.": "Не удалось сохранить настройку."
+  "Couldn't save that.": "Не удалось сохранить настройку.",
+  "Cute lock-screen notes": "Милые пуши на экран блокировки",
+  "Custom sweet push notifications shown right on the lock screen.": "Кастомные милые уведомления, текст которых виден сразу на экране блокировки."
 }

@@ -41,7 +41,7 @@ import type {
   RequestRecord,
   Workspace,
 } from "@/lib/types";
-import { isFromPartner, partnerOf, rankActive } from "@/lib/workspace";
+import { isFromPartner, memberByEmail, partnerOf, rankActive } from "@/lib/workspace";
 import {
   approvedRequestBody,
   blindRevealHasTwoAnswers,
@@ -64,6 +64,7 @@ import { pileMinNeeded, pileNeedsMe } from "@/lib/pile-state";
 import { activePlanDate, askStatusLabel, isAwaitingFirstReply, requestedActDecisions } from "@/lib/request-state";
 import { PresenceBand, PulseWaves } from "./_sexboard-presence";
 import { MoodLight } from "./_sexboard-mood";
+import { CutePushCard } from "./_sexboard-cute-push";
 import type { HandoffItem, HandoffSummary, LoadState } from "./_sexboard-types";
 
 const DASHBOARD_COPY = "Check here for live reveals, active requests, and anything that needs your response.";
@@ -364,10 +365,13 @@ function TonightBoard({
     ) : null
   ); }, [handoffs.locked, removingPileSessionId, handleRemoveLockedPile, handleViewLockedPile, handleViewLockedBlindReveal, locale]);
 
+  const myName = memberByEmail(state.workspace, state.auth.email)?.displayName || "";
+
   return (
     <section className="dashboard-home" data-dashboard-state={dashboardState}>
       <BadgeSync count={handoffs.needsYou.length} />
       <MoodLight workspaceId={state.workspace.id} partnerName={partnerName} />
+      <CutePushCard workspaceId={state.workspace.id} partnerName={partnerName} senderName={myName} />
       <article className="card pulse-card sexboard-card sexboard-handoff-card" data-pulse-state={pulseState} aria-label={tr("Sexboard")}>
         <PresenceBand workspace={state.workspace} auth={state.auth} presence={state.presence} />
 

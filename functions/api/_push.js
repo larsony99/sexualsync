@@ -312,6 +312,7 @@ const DEFAULT_PUSH_PREFERENCES = {
   "pile-reminder": true,
   "game-ready": true,
   "mood-match": true,
+  "cute-push": true,
   "push-test": true
 };
 

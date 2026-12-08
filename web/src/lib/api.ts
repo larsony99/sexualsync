@@ -1383,6 +1383,23 @@ export function sendTestPush(workspaceId: string): Promise<{ ok: boolean }> {
   });
 }
 
+export interface CutePushResponse {
+  ok: boolean;
+  sent: boolean;
+  reason?: "no-partner-devices" | "disabled" | "delivery-failed";
+}
+
+export function sendCutePush(payload: {
+  workspaceId: string;
+  title?: string;
+  body: string;
+}): Promise<CutePushResponse> {
+  return request<CutePushResponse>("/api/cute-push", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function getFantasyBacklog(workspaceId?: string): Promise<FantasyBacklogResponse> {
   const qs = workspaceId ? `?workspaceId=${encodeURIComponent(workspaceId)}` : "";
   return decryptFantasyBacklogResponse(await request<FantasyBacklogResponse>(`/api/fantasy-backlog${qs}`));

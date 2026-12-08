@@ -22,6 +22,7 @@ const PUSH_TAGS = new Set([
   "chat-message",
   "game-ready",
   "mood-match",
+  "cute-push",
   "push-test"
 ]);
 
@@ -32,6 +33,7 @@ const EXTERNAL_DELIVERY_TAGS = new Set([
   "chat-message",
   "request-sent",
   "request-reminder",
+  "cute-push",
   "push-test"
 ]);
 

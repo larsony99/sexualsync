@@ -82,7 +82,7 @@ self.addEventListener("push", (event) => {
     // generic bell. iOS ignores both and uses the app icon.
     icon: "/brand/marks/app-icon-192.png",
     badge: "/brand/marks/app-icon-192.png",
-    tag: data.tag || "sexualsync",
+    tag: data.notificationTag || data.tag || "sexualsync",
     renotify: true,
     data: { url: notificationUrl(data.url), actions: actionUrls }
   };
