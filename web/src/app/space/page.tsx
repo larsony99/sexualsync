@@ -11,7 +11,6 @@ import StaySignedInRow from "@/components/StaySignedInRow";
 import LaunchAuthSetting from "@/components/LaunchAuthSetting";
 import DesireVoiceSettings from "@/components/DesireVoiceSettings";
 import ScreenHeader from "@/components/ScreenHeader";
-import LocalePicker from "@/components/LocalePicker";
 import { ErrorState, LoadErrorState, SkeletonList } from "@/components/States";
 import { combineBuiltInAndSavedActs } from "@/lib/built-in-acts";
 import { APP_RELEASE_VERSION } from "@/lib/app-version";
@@ -625,9 +624,6 @@ function SettingsSheet({
             </button>
           </div>
           <div className="us-settings-body">
-            <section className="settings-section" aria-label={t("Language")}>
-              <LocalePicker />
-            </section>
             <section className="settings-section" aria-labelledby="settings-notifications">
               <h3 id="settings-notifications" className="eyebrow">{t("Notifications")}</h3>
               <div className="settings-card">
