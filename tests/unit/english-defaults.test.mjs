@@ -33,6 +33,13 @@ test("email is English unless EMAIL_LOCALE=ru", async () => {
   assert.doesNotMatch(JSON.stringify(sent), cyrillic);
 });
 
+test("the app has one language", () => {
+  const locale = readFileSync(new URL("web/src/lib/locale.tsx", root), "utf8");
+  assert.match(locale, /function detectLocale\(\): Locale \{\s*return "en";\s*\}/);
+  assert.match(readFileSync(new URL("web/src/components/LocalePicker.tsx", root), "utf8"), /return null;/);
+  assert.match(readFileSync(new URL("static-locale.js", root), "utf8"), /const TRANSLATION_ENABLED = false;\s*if \(!TRANSLATION_ENABLED\) return;/);
+});
+
 test("nothing we run points at the other fork's server", () => {
   assert.equal(APP_NAME, "sexualsync.io");
   const files = execFileSync("git", ["ls-files", "functions", "selfhost", "workers", "web/src", ".github", "sw.js", "*.html", "static-locale*.js"], { cwd: root, encoding: "utf8" }).trim().split("\n");

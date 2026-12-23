@@ -1,6 +1,9 @@
 /* Localizes only the authored static HTML pages that explicitly load this file. */
 (() => {
   "use strict";
+  // English only in this fork: no language picker and no translation on the static pages.
+  const TRANSLATION_ENABLED = false;
+  if (!TRANSLATION_ENABLED) return;
   const STORAGE_KEY = "sexualsync:locale";
   const russian = window.SexualsyncStaticRussian || {};
   const textSources = new WeakMap();

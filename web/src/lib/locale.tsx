@@ -9,12 +9,10 @@ const STORAGE_KEY = "sexualsync:locale";
 type LocaleContextValue = { locale: Locale; setLocale: (locale: Locale) => void; t: (source: string, params?: Record<string, string | number>) => string };
 const LocaleContext = createContext<LocaleContextValue>({ locale: "en", setLocale: () => {}, t: (source) => source });
 
+// This fork is English only. The Russian dictionaries stay in the tree, unused, because deleting
+// them would conflict with every change merged from the fork they come from.
 function detectLocale(): Locale {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "ru" || saved === "en") return saved;
-    return navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
-  } catch { return "en"; }
+  return "en";
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
