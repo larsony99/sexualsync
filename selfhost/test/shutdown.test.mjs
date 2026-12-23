@@ -21,6 +21,9 @@ test("SIGTERM (docker stop) exits cleanly", async (t) => {
     child.stderr.on("data", read);
     exited.then(() => reject(new Error(`exited before it was ready:\n${output}`)));
   });
+  // The ready line is printed just before the signal handlers are set, so wait for a real reply too.
+  const health = await fetch(`${/listening on (http:\S+)/.exec(output)[1]}/api/health`);
+  assert.equal(health.status, 200);
   child.kill("SIGTERM");
   assert.deepEqual(await exited, { code: 0, signal: null }, output);
   assert.doesNotMatch(output, /ReferenceError/);
