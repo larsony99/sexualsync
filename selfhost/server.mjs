@@ -274,12 +274,12 @@ export async function createSelfHostServer(overrides = {}) {
     }
   });
 
-  return { server, env, registry, config, pipeline, describe: () => describeEnv(env) };
+  return { server, env, registry, config, pipeline, inflight, describe: () => describeEnv(env) };
 }
 
 export async function start(overrides = {}) {
   const instance = await createSelfHostServer(overrides);
-  const { server, config, env, pipeline } = instance;
+  const { server, config, env, pipeline, inflight } = instance;
 
   await new Promise((resolve) => server.listen(config.port, config.host, resolve));
   const address = server.address();

@@ -92,8 +92,8 @@ export function createFsKvNamespace(dir) {
       await fs.rm(fileFor(key), { force: true });
     },
 
-    // Reads drop an expired key, but a key nobody reads again (cached search results, rate-limit
-    // windows) would stay on disk forever. The hour of slack keeps this away from keys in use.
+    // Reads drop an expired key, but a key nobody reads again (cached search results, health
+    // probes) would stay on disk forever. The hour of slack keeps this away from keys in use.
     async sweepExpired(now = Date.now()) {
       await ready;
       let removed = 0;
