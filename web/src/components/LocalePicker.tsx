@@ -1,16 +1,5 @@
-"use client";
-
-import { useLocale, type Locale } from "@/lib/locale";
-
+// English only here (see detectLocale in lib/locale.tsx). The pages that import this stay
+// untouched so changes to them merge cleanly.
 export default function LocalePicker() {
-  const { locale, setLocale, t } = useLocale();
-  return (
-    <label className="locale-picker">
-      <span>{t("Language")}</span>
-      <select aria-label={t("Language")} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
-        <option value="en">English</option>
-        <option value="ru">Русский</option>
-      </select>
-    </label>
-  );
+  return null;
 }
