@@ -18,7 +18,7 @@ test("sign-in code email renders a premium code block and discreet subject", asy
     const result = await sendSignInCodeEmail({
       EMAIL_LOCALE: "en",
       RESEND_API_KEY: "test",
-      RESEND_FROM: "Notifications <hello@mail.sexualsync.evsoft.dev>",
+      RESEND_FROM: "Notifications <hello@mail.room.example.test>",
     }, {
       to: "person@example.test",
       code: "123456",
@@ -39,7 +39,7 @@ test("sign-in code email renders a premium code block and discreet subject", asy
 });
 
 
-test("all transactional templates default to Russian and preserve private dynamic data", async () => {
+test("all transactional templates render in Russian when asked and preserve private dynamic data", async () => {
   const originalFetch = globalThis.fetch;
   const payloads = [];
   globalThis.fetch = async (url, init) => {
@@ -52,9 +52,9 @@ test("all transactional templates default to Russian and preserve private dynami
     fromName: "Аня <private>",
     toName: "Саша & друг",
     workspaceDisplayName: "Наша <комната>",
-    reviewUrl: "https://sexualsync.evsoft.dev/review?token=private&part=1",
-    dashboardUrl: "https://sexualsync.evsoft.dev/sexboard?token=private&part=1",
-    inviteUrl: "https://sexualsync.evsoft.dev/welcome?token=private&part=1",
+    reviewUrl: "https://room.example.test/review?token=private&part=1",
+    dashboardUrl: "https://room.example.test/sexboard?token=private&part=1",
+    inviteUrl: "https://room.example.test/welcome?token=private&part=1",
     requesterEmail: "requester@example.test",
     completeAt: "2027-01-02T03:04:05Z",
     code: "123456",
@@ -63,13 +63,13 @@ test("all transactional templates default to Russian and preserve private dynami
     for (const [name, send] of Object.entries(emailTemplates)) {
       if (!name.startsWith("send")) continue;
       for (const hasYes of name === "sendReviewEmail" ? [true, false] : [false]) {
-        const result = await send({ RESEND_API_KEY: "mock-only" }, { ...args, hasYes });
+        const result = await send({ RESEND_API_KEY: "mock-only", EMAIL_LOCALE: "ru" }, { ...args, hasYes });
         assert.equal(result.ok, true, name);
         const payload = payloads.at(-1);
         assert.match(payload.html, /<html lang="ru">/);
         assert.match(payload.text, /[А-Яа-яЁё]/);
-        assert.match(payload.text, /sexualsync\.evsoft\.dev|Внутреннее уведомление/);
-        assert.doesNotMatch(payload.html + payload.text, /sexualsync\.io|ko-fi|Aiml3ss|\[object Object\]/);
+        assert.match(payload.text, /room\.example\.test|sexualsync\.io|Внутреннее уведомление/);
+        assert.doesNotMatch(payload.html + payload.text, /ko-fi|Aiml3ss|\[object Object\]/);
         assert.equal(payload.to[0], args.to);
         if (name !== "sendBetaRequestEmail") assert.equal(payload.subject, "У вас новое уведомление");
         assert.doesNotMatch(payload.subject, /Аня|комната|private|123456/);

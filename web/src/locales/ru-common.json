@@ -179,7 +179,7 @@
   "Open Sexboard": "Открыть главную",
   "Open browser to reconnect": "Открыть браузер для подключения",
   "Open source": "Открытый код",
-  "Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. And sexualsync.evsoft.dev itself? That’s the maintainers’ own room: a private instance of this same public code. You can’t join it — you can have your own.": "Открытый код по лицензии PolyForm Noncommercial: можно бесплатно запустить для своей пары, но не перепродавать. sexualsync.evsoft.dev — личная комната разработчиков на этом же коде. Вы можете создать свою.",
+  "Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. And this site itself? That’s the maintainers’ own room: a private instance of this same public code. You can’t join it — you can have your own.": "Открытый код по лицензии PolyForm Noncommercial: можно бесплатно запустить для своей пары, но не перепродавать. Этот сайт — личная комната разработчиков на этом же коде. Вы можете создать свою.",
   "Open the Home Screen app first. It will create a one-time reconnect link for this browser.": "Сначала откройте установленное приложение. Оно создаст одноразовую ссылку для подключения через браузер.",
   "Open the installed app from your Home Screen and tap Restart reconnect there.": "Откройте приложение с главного экрана и нажмите «Подключиться заново».",
   "Opening…": "Открываем…",
@@ -264,7 +264,7 @@
   "Status": "Состояние",
   "Status summary": "Общее состояние",
   "Step inside": "Войти",
-  "Still stuck? Open the page in a regular browser tab, sign in there, then come back to the installed app. Check that cookies are allowed for sexualsync.evsoft.dev.": "Не получается? Откройте страницу в обычной вкладке браузера, войдите там и вернитесь в установленное приложение. Проверьте, что для sexualsync.evsoft.dev разрешены файлы cookie.",
+  "Still stuck? Open the page in a regular browser tab, sign in there, then come back to the installed app. Check that cookies are allowed for this site.": "Не получается? Откройте страницу в обычной вкладке браузера, войдите там и вернитесь в установленное приложение. Проверьте, что для этого сайта разрешены файлы cookie.",
   "System status": "Состояние системы",
   "Talk first": "Сначала обсудить",
   "Tell me later": "Напомнить позже",
@@ -645,9 +645,9 @@
   "{value0} invited members": "Приглашённых участников: {value0}",
   "{value0} deletion pending": "Ожидают удаления: {value0}",
   "Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell.": "Открытый исходный код по лицензии PolyForm Noncommercial — можно бесплатно использовать вдвоём, перепродажа запрещена.",
-  "sexualsync.evsoft.dev is a private instance of this fork. You can run your own instance from the public code.": "sexualsync.evsoft.dev — частный экземпляр этого форка. Вы можете запустить собственный экземпляр из открытого исходного кода.",
+  "This site is a private instance of this fork. You can run your own instance from the public code.": "Этот сайт — частный экземпляр этого форка. Вы можете запустить собственный экземпляр из открытого исходного кода.",
   "Loading media…": "Загрузка вложения…",
   "Retry playback": "Повторить воспроизведение",
   "Play media": "Воспроизвести",
-  "Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. sexualsync.evsoft.dev is a private instance of this fork. You can run your own instance from the public code.": "Открытый код по лицензии PolyForm Noncommercial: можно бесплатно запустить для своей пары, но не перепродавать. sexualsync.evsoft.dev — частный экземпляр этого форка. Вы можете запустить свой экземпляр из открытого кода."
+  "Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. This site is a private instance of this fork. You can run your own instance from the public code.": "Открытый код по лицензии PolyForm Noncommercial: можно бесплатно запустить для своей пары, но не перепродавать. Этот сайт — частный экземпляр этого форка. Вы можете запустить свой экземпляр из открытого кода."
 }

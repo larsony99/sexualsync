@@ -667,7 +667,7 @@ export default function ProductSite() {
             </div>
 
             <p className="ps-selfhost-fine" data-reveal style={{ "--d": "480ms" } as React.CSSProperties}>
-               {t("Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. sexualsync.evsoft.dev is a private instance of this fork. You can run your own instance from the public code.")} </p>
+               {t("Open source under the PolyForm Noncommercial license — free to run for the two of you, not to resell. This site is a private instance of this fork. You can run your own instance from the public code.")} </p>
           </div>
         </section>
       </main>

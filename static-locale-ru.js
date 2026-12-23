@@ -432,7 +432,7 @@ window.SexualsyncStaticRussian = {
   "Encrypted, passphrase-locked": "Зашифровано и защищено парольной фразой",
   "In one line": "Одной строкой",
   "A private space for two — to ask clearly, share fantasies, save inspiration, and find each other's yes, without the awkward pause.": "Приватное пространство для двоих: ясно просить, делиться фантазиями, сохранять вдохновение и находить ваше общее «да» без неловкой паузы.",
-  "sexualsync.evsoft.dev": "sexualsync.evsoft.dev",
+  "sexualsync.io": "sexualsync.io",
   "space": "пространство",
   "Review sent": "Ответ отправлен",
   "Your review is on its way back to your partner.": "Ваш ответ отправлен партнёру.",

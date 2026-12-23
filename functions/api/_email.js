@@ -14,9 +14,9 @@ const DEFAULT_REPLY_TO = "";
 const GENERIC_SUBJECT = "You have a new notification";
 
 // Transactional mail uses the instance language, independently of browser locale.
-// Set EMAIL_LOCALE=en to retain English mail on an English-speaking instance.
+// English unless EMAIL_LOCALE=ru.
 function emailLocale(env) {
-  return String(env?.EMAIL_LOCALE || "ru").trim().toLowerCase().split(/[-_]/)[0] === "en" ? "en" : "ru";
+  return String(env?.EMAIL_LOCALE || "en").trim().toLowerCase().split(/[-_]/)[0] === "ru" ? "ru" : "en";
 }
 
 function emailTranslator(env) {

@@ -37,7 +37,7 @@ export default function AuthBlockedPage() {
           <Link className="btn-ghost pressable" href="/">{t("Back to start")}</Link>
         </div>
         <p className="auth-blocked-foot">
-           {t("Still stuck? Open the page in a regular browser tab, sign in there, then come back to the installed app. Check that cookies are allowed for sexualsync.evsoft.dev.")} </p>
+           {t("Still stuck? Open the page in a regular browser tab, sign in there, then come back to the installed app. Check that cookies are allowed for this site.")} </p>
       </section>
     </main>
   );

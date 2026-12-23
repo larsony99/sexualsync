@@ -58,9 +58,9 @@ test('presence suppression remains for non-message activity events', async (t) =
 
 test('Russian push copy stays generic and preserves notification deep links', () => {
   const output = lockscreenSafePushPayload({ title: 'Private title', body: 'Private message', tag: 'chat-message', url: '/chat', actions: [{ action: 'view', title: 'Secret action', url: '/chat' }] });
-  assert.equal(output.title, 'Новое уведомление');
-  assert.equal(output.body, 'Нажмите, чтобы открыть.');
-  assert.equal(output.actions[0].title, 'Открыть');
+  assert.equal(output.title, 'New notification');
+  assert.equal(output.body, 'Tap to view.');
+  assert.equal(output.actions[0].title, 'Open');
   assert.equal(output.actions[0].url, '/chat');
   assert.equal(output.tag, 'chat-message');
   assert.ok(!JSON.stringify(output).includes('Private'));
