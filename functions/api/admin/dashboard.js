@@ -1,4 +1,5 @@
 import { mediaRelayEnabled, setMediaRelayEnabled } from "../_media_settings.js";
+import { publicSignupsOpen } from "../auth/_private_preview.js";
 import { getStore } from "../_kv.js";
 import {
   getAuthenticatedIdentity,
@@ -350,7 +351,9 @@ export async function onRequest(context) {
 
   const identity = await getAuthenticatedIdentity(context);
   if (!identity.ok) return identity.response;
-  if (identity.provider === "local") return jsonResponse(403, { error: "Admin access requires Google or email-code sign-in to verify email ownership." });
+  // A password login proves nothing about owning the email. That matters when anyone can sign up;
+  // on a private self-host only the listed emails can hold an account, and password may be the only way in.
+  if (identity.provider === "local" && !(isNode(context.env) && !publicSignupsOpen(context.env))) return jsonResponse(403, { error: "Admin access requires Google or email-code sign-in to verify email ownership." });
   if (!isAdmin(identity.email, context.env)) return jsonResponse(403, { error: "Admin access is restricted." });
 
   if (method === "POST") {

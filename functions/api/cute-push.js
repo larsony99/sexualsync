@@ -106,7 +106,7 @@ export async function onRequest(context) {
     return jsonResponse(200, { ok: true, sent: false, reason: "no-partner-devices" });
   }
 
-  const anyAllowsCute = partnerSubs.some((s) => s?.preferences?.["cute-push"] !== false);
+  const anyAllowsCute = partnerSubs.some((s) => s?.preferences?.["cute-push"] === true);
   if (!anyAllowsCute) {
     return jsonResponse(200, { ok: true, sent: false, reason: "disabled" });
   }

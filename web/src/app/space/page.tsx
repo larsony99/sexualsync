@@ -115,7 +115,7 @@ const PUSH_PRESETS: { id: PushPresetId; title: string; sub: string; tags: string
     id: "needs-me",
     title: "Only what needs me",
     sub: "Sexts, Asks, your turn in a game, and mood matches. No countdowns or nudges.",
-    tags: ["chat-message", "request-sent", "request-reviewed", "request-reminder", "pile-started", "game-ready", "mood-match", "cute-push"],
+    tags: ["chat-message", "request-sent", "request-reviewed", "request-reminder", "pile-started", "game-ready", "mood-match"],
   },
   {
     id: "quiet",
@@ -125,22 +125,27 @@ const PUSH_PRESETS: { id: PushPresetId; title: string; sub: string; tags: string
   },
 ];
 
+// Shows the sender's own words on the lock screen, so only its own toggle turns it on: it is off
+// by default (as in functions/api/_push.js) and presets leave it as it is.
+const OPT_IN_PUSH = "cute-push";
+const PRESET_PREFS = PUSH_PREF_LABELS.filter((pref) => pref.id !== OPT_IN_PUSH);
+
 function presetPrefs(presetId: PushPresetId): Record<string, boolean> {
   const preset = PUSH_PRESETS.find((item) => item.id === presetId) || PUSH_PRESETS[0];
-  return Object.fromEntries(PUSH_PREF_LABELS.map((pref) => [pref.id, preset.tags.includes(pref.id)])) as Record<string, boolean>;
+  return Object.fromEntries(PRESET_PREFS.map((pref) => [pref.id, preset.tags.includes(pref.id)])) as Record<string, boolean>;
 }
 
 /** The preset the current toggles match exactly, or null for a custom mix. */
 function matchingPreset(prefs: Record<string, boolean>): PushPresetId | null {
   for (const preset of PUSH_PRESETS) {
     const wanted = presetPrefs(preset.id);
-    if (PUSH_PREF_LABELS.every((pref) => (prefs[pref.id] !== false) === wanted[pref.id])) return preset.id;
+    if (PRESET_PREFS.every((pref) => (prefs[pref.id] !== false) === wanted[pref.id])) return preset.id;
   }
   return null;
 }
 
 function defaultPushPrefs() {
-  return Object.fromEntries(PUSH_PREF_LABELS.map((pref) => [pref.id, true])) as Record<string, boolean>;
+  return Object.fromEntries(PUSH_PREF_LABELS.map((pref) => [pref.id, pref.id !== OPT_IN_PUSH])) as Record<string, boolean>;
 }
 
 export default function SpacePage() {

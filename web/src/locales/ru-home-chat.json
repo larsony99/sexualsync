@@ -810,7 +810,7 @@
   "Sending…": "Отправляем…",
   "Sent to {p0}'s device.": "Отправлено на устройство {p0}.",
   "{p0} hasn't enabled push notifications on a device yet.": "{p0} пока не включил push-уведомления на устройстве.",
-  "{p0} turned off cute lock-screen notes on their device.": "{p0} отключил милые пуши на своём устройстве.",
+  "{p0} hasn't turned on cute lock-screen notes. They can do that in notification settings.": "{p0} ещё не включил(а) милые пуши. Это можно сделать в настройках уведомлений.",
   "You've sent a lot of pushes recently. Try again in a bit.": "Вы отправили много пушей за последнее время. Попробуйте чуть позже.",
   "Couldn't send the push. Try again.": "Не удалось отправить пуш. Попробуйте ещё раз."
 }

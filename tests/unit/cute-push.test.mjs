@@ -54,7 +54,7 @@ async function decryptWebPushBody(bodyBytes, receiverKeyPair, receiverPubRaw, au
 
 async function setupFixture({
   partnerSubs = true,
-  preferences = {},
+  preferences = { 'cute-push': true },
   quietHours = null,
 } = {}) {
   const env = makeStateEnv();
@@ -173,6 +173,21 @@ test('cute push rejects empty message text', async () => {
     env,
   });
   assert.equal(res.status, 400);
+});
+
+test('cute push stays off until the partner turns it on', async (t) => {
+  // A device saved before this feature existed has no cute-push entry at all.
+  const { env } = await setupFixture({ preferences: { 'chat-message': true } });
+  let sent = 0;
+  t.mock.method(globalThis, 'fetch', async () => { sent += 1; return new Response('', { status: 201 }); });
+
+  const res = await cutePushHandler({
+    request: makePostRequest({ workspaceId: 'ws-cute', body: 'hello' }),
+    env,
+  });
+
+  assert.equal(sent, 0);
+  assert.deepEqual(await res.json(), { ok: true, sent: false, reason: 'disabled' });
 });
 
 test('cute push respects partner cute-push preference', async (t) => {

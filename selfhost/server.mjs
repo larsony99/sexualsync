@@ -310,6 +310,12 @@ export async function start(overrides = {}) {
   }
   console.log(`[selfhost] realtime live room: ${desc.rooms ? "enabled (in-process registry; single-process)" : "disabled"}.`);
 
+  if (env.STORE.sweepExpired) {
+    const sweep = () => env.STORE.sweepExpired().catch((error) => console.warn(`[selfhost] expired-key sweep failed: ${error.message}`));
+    void sweep();
+    setInterval(sweep, 6 * 60 * 60 * 1000).unref();
+  }
+
   const shutdown = () => {
     console.log("[selfhost] shutting down…");
     server.close(async () => {

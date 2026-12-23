@@ -312,7 +312,8 @@ const DEFAULT_PUSH_PREFERENCES = {
   "pile-reminder": true,
   "game-ready": true,
   "mood-match": true,
-  "cute-push": true,
+  // The one push whose text shows on the lock screen, so the person receiving it turns it on.
+  "cute-push": false,
   "push-test": true
 };
 

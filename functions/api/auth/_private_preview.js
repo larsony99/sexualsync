@@ -3,7 +3,7 @@ function normalizeEmail(value) {
   return String(value || "").trim().toLowerCase();
 }
 
-function publicSignupsOpen(env) {
+export function publicSignupsOpen(env) {
   return ["1", "true", "yes", "on", "open"].includes(String(env?.PUBLIC_SIGNUPS_OPEN || "").trim().toLowerCase());
 }
 

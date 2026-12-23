@@ -79,6 +79,8 @@ const QUICK_REACTIONS: ReadonlyArray<{ glyph: string; label: string }> = [
 // Tap-to-insert palette for the composer — the filthier end of the keyboard,
 // one tap away instead of buried in the system picker.
 const MediaRelayContext = createContext(true);
+// No GIPHY key on the server means no phone ever contacts GIPHY, not even to show a pasted link.
+const GiphyContext = createContext(false);
 const XXX_EMOJIS = ["🍆", "🍑", "💦", "👅", "🫦", "🔥", "😈", "🤤", "💋", "👀", "🥵", "🍒", "💧", "⛓️", "😏", "🌶️", "🍌", "🙈", "🥴", "🍯", "💕", "🤭"];
 // Sort options for the GIF picker — applied to whatever the user searches.
 // Only these three are valid RedGifs orders that respect the query.
@@ -280,6 +282,7 @@ function ChatRoom({
   const [gifExpanded, setGifExpanded] = useState(false);
   const [gifProvider, setGifProvider] = useState<"existing" | "general">("existing");
   const [gifSearchEnabled, setGifSearchEnabled] = useState(false);
+  const [giphyEnabled, setGiphyEnabled] = useState(false);
   const [relayEnabled, setRelayEnabled] = useState(true);
   const [previewPageVisible, setPreviewPageVisible] = useState(true);
   const [gifQuery, setGifQuery] = useState("");
@@ -547,7 +550,7 @@ function ChatRoom({
     let cancelled = false;
     const refresh = () => {
       if (document.visibilityState === "hidden") return;
-      getConfig().then(config => { if (!cancelled) { setGifSearchEnabled(Boolean(config.gifSearch)); setRelayEnabled(config.mediaRelayEnabled !== false); } }).catch(() => {});
+      getConfig().then(config => { if (!cancelled) { setGifSearchEnabled(Boolean(config.gifSearch)); setGiphyEnabled(Boolean(config.giphyPublicApiKey)); setRelayEnabled(config.mediaRelayEnabled !== false); } }).catch(() => {});
     };
     const visibility = () => { const visible = document.visibilityState !== "hidden"; setPreviewPageVisible(visible); if (visible) refresh(); };
     refresh(); const timer = window.setInterval(refresh, 30000); window.addEventListener("focus", refresh); document.addEventListener("visibilitychange", visibility);
@@ -844,7 +847,7 @@ function ChatRoom({
 
   const gifSourceSwitch = (
     <div className="chat-gif-source-switch" role="radiogroup" aria-label={getActiveLocale() === "ru" ? "Источник GIF" : "GIF source"}>
-      {([...(gifSearchEnabled ? ["existing"] : []), "general"] as const).map(provider => <button
+      {([...(gifSearchEnabled ? ["existing"] : []), ...(giphyEnabled ? ["general"] : [])]).map(provider => <button
         key={provider} type="button" role="radio" aria-checked={gifProvider === provider}
         className={gifProvider === provider ? "is-selected" : ""}
         aria-label={provider === "general" ? (getActiveLocale() === "ru" ? "Обычные GIF — GIPHY" : "General GIFs — GIPHY") : (getActiveLocale() === "ru" ? "Взрослые GIF — 18+" : "Adult GIFs — 18+")}
@@ -879,7 +882,7 @@ function ChatRoom({
   </button>;
 
   return (
-    <MediaRelayContext.Provider value={relayEnabled}><AppShell>
+    <GiphyContext.Provider value={giphyEnabled}><MediaRelayContext.Provider value={relayEnabled}><AppShell>
       {/* A top-level tab: the serif headline like Home, Play and Us (compact,
           so the thread keeps the height), no back control, no static E2EE
           tagline; just a quiet live-presence line when the partner is around.
@@ -1162,7 +1165,7 @@ function ChatRoom({
               >
                 😈
               </button>
-              {(
+              {(gifSearchEnabled || giphyEnabled) && (
                 <button
                   type="button"
                   className={`chat-attach chat-gif-toggle pressable ${showGifSearch ? "is-on" : ""}`}
@@ -1193,7 +1196,7 @@ function ChatRoom({
           onClose={closeLightbox}
         />
       )}
-    </AppShell></MediaRelayContext.Provider>
+    </AppShell></MediaRelayContext.Provider></GiphyContext.Provider>
   );
 }
 
@@ -1237,6 +1240,8 @@ function ChatBubble({
   onOpenImage: (media: ChatMedia) => void;
 }) {
   useLocale();
+  const giphyEnabled = useContext(GiphyContext);
+  const giphyUrl = giphyEnabled ? safeGeneralGifUrl((message.text || "").trim()) : "";
   const reactionCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const reaction of message.reactions || []) counts.set(reaction.emoji, (counts.get(reaction.emoji) || 0) + 1);
@@ -1358,9 +1363,9 @@ function ChatBubble({
             <span className="chat-quote-text">{quote.preview}</span>
           </button>
         )}
-        {safeGeneralGifUrl((message.text || "").trim()) ? (
+        {giphyUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- Preserve GIF animation.
-          <div className="chat-bubble"><img src={safeGeneralGifUrl((message.text || "").trim())} alt={tr("GIF")} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: "100%", maxHeight: 360 }} /></div>
+          <div className="chat-bubble"><img src={giphyUrl} alt={tr("GIF")} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: "100%", maxHeight: 360 }} /></div>
         ) : gifId ? (
           <div
             className="chat-bubble has-gif pressable"

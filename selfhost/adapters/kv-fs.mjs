@@ -92,6 +92,25 @@ export function createFsKvNamespace(dir) {
       await fs.rm(fileFor(key), { force: true });
     },
 
+    // Reads drop an expired key, but a key nobody reads again (cached search results, rate-limit
+    // windows) would stay on disk forever. The hour of slack keeps this away from keys in use.
+    async sweepExpired(now = Date.now()) {
+      await ready;
+      let removed = 0;
+      for (const name of await fs.readdir(dir)) {
+        if (name.includes(".tmp-")) continue;
+        const file = path.join(dir, name);
+        try {
+          const { e } = JSON.parse(await fs.readFile(file, "utf8"));
+          if (Number.isFinite(e) && e > 0 && now > e + 60 * 60 * 1000) {
+            await fs.rm(file, { force: true });
+            removed += 1;
+          }
+        } catch { /* Unreadable or just deleted: never remove what we can't judge. */ }
+      }
+      return removed;
+    },
+
     async list(options = {}) {
       await ready;
       const prefix = String(options.prefix || "");

@@ -65,6 +65,7 @@ export async function onRequestGet(context) {
         if (!await mediaRelayEnabled(env)) {
           const source = params.get("action") === "poster" ? direct.poster : quality === "hd" ? direct.hd || direct.sd : direct.sd || direct.hd;
           if (!source) return jsonResponse(404, { error: "Media unavailable" });
+          if (!URL.canParse(source)) return jsonResponse(502, { error: "Media unavailable" });
           const url = new URL(source);
           if (url.protocol !== "https:" || url.hostname !== "media.redgifs.com" || url.username || url.password || url.port) return jsonResponse(502, { error: "Media unavailable" });
           return new Response(null, { status: 307, headers: { location: url.href, "cache-control": "private, no-store" } });

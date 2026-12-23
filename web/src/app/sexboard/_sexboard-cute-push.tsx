@@ -116,7 +116,7 @@ export function CutePushCard({
         setFeedback({ kind: "warn", text: msg });
         announce(msg);
       } else if (res.reason === "disabled") {
-        const msg = tr("{p0} turned off cute lock-screen notes on their device.", { p0: partner });
+        const msg = tr("{p0} hasn't turned on cute lock-screen notes. They can do that in notification settings.", { p0: partner });
         setFeedback({ kind: "warn", text: msg });
         announce(msg);
       } else {
